@@ -14,4 +14,9 @@ public class ViewTransitionController {
 		public String doForward() {
 		return "forward:/q1-1/forward-dest";
 	}
+	
+	@RequestMapping("/q1-1/forward-dest")
+	public String showForwardDest() {
+		return "q1-1/forward";
+	}
 }
