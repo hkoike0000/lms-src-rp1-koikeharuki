@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JSによる期限チェック(簡易版)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* 期限切れの行を目立たせるスタイル */
+        .overdue-row {
+            background-color: #ffe6e6 !important;
+            border: 2px solid #ff4d4d;
+        }
+        .overdue-text {
+            color: #cc0000;
+            font-weight: bold;
+            display: block; /* 改行させる */
+        }
+        
+        .status-available { color: green; font-weight: bold; }
+        .status-lent { color: red; font-weight: bold; }
+        .action-form { display: inline-block; }
+        input[name="borrowerName"] { width: 100px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript導入 (Question 3-2)</h1>
+        <p>サーバー側で期限切れ判定を行い、JSでアラートを表示します。<br>
+           行の赤色表示はThymeleafで行っています。</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>著者</th>
+                    <th>状態</th>
+                    <th>アクション</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}" 
+                    th:classappend="${'TODO プロパティを設定して下さい} ? 'overdue-row'">
+
+                    <td th:text="${'TODO プロパティを設定して下さい}" style="text-align: center;"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい}"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい}"></td>
+                    
+                    <td>
+                        <span th:if="${'TODO ステータスが貸出可能の場合'}" class="status-available">貸出可</span>
+                        <span th:if="${'TODO ステータスが貸出中の場合}" class="status-lent">貸出中</span>
+                        
+                        <div th:if="${'TODO ステータスが貸出中の場合}">
+                            <small>借主: <span th:text="${'TODO プロパティを設定して下さい}"></span></small><br>
+                            <small>期限: <span th:text="${'TODO プロパティを設定して下さい}"></span></small>
+                            
+                            <span th:if="${'TODO 期限切れの場合}" class="overdue-text">⚠ 期限切れ</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div th:if="${'TODO ステータスが貸出可能の場合'}">
+                            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" class="action-form">
+                                <input type="hidden" name="'TODO 属性を変えて下さい'" th:value="'TODO プロパティを設定して下さい">
+                                <input type="text" name="'TODO 属性を変えて下さい'" placeholder="名前" required>
+                                <button type="submit">借りる</button>
+                            </form>
+                        </div>
+                        <div th:if="${'TODO ステータスが貸出中の場合}">
+                            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" class="action-form">
+                                <input type="hidden" name="'TODO 属性を変えて下さい'" th:value="${'TODO プロパティを設定して下さい}">
+                                <button type="submit">返却</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q3-1/index}">&lt;&lt; 前の問題へ</a>
+            | <a th:href="@{/}">ホームへ</a>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        
+        // TODO サーバー側で登録したBoolean値を受け取る (true または false が入る)
+
+        // TODO 画面読み込み完了時に実行
+            
+            // TODO  Boolean値がtrueならアラートを出す
+        
+        /*]]>*/
+    </script>
+</body>
+</html>

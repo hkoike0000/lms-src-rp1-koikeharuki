@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Q1_1index表示</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<div class="container">
+		<h1>通常ビュー表示 (index.html)</h1>
+
+		<p class="message-box" th:text="showIndexメソッドから遷移しました"></p>
+
+		<div class="description">
+			<p>確認ポイント：</p>
+			<ul>
+				<li>最も基本的な画面表示です。</li>
+				<li>URLは <strong>/q1-1/index</strong> です。</li>
+			</ul>
+		</div>
+
+		<hr>
+
+		<div class="description">
+			<p>動作確認：</p>
+			<ul>
+				<li>
+					<a th:href="@{'TODO パスを変えて下さい'}">フォワードを確認する (do-forward)</a>
+				</li>
+				<li>
+					<a th:href="@{'TODO パスを変えて下さい'}">リダイレクトを確認する (do-redirect)</a>
+				</li>
+			</ul>
+		</div>
+		<hr>
+
+		<div style="text-align: center; margin-top: 20px;">
+			<span style="color: #ccc;">&lt;&lt; 前の問題へ</span>
+			&nbsp;|&nbsp;
+			<a th:href="@{/}">ホームへ</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/q1-2/index}">次の問題へ &gt;&gt;</a>
+		</div>
+	</div>
+</body>
+
+</html>

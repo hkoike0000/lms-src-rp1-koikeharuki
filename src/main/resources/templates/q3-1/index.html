@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>バリデーション実装</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* エラーメッセージの文字色 */
+        .text-danger { color: #d9534f; font-size: 0.9em; font-weight: bold; }
+        /* エラーがある入力欄のスタイル */
+        .is-invalid { border: 2px solid #d9534f; background-color: #fff5f5; }
+        
+        .form-area { background-color: #fff9c4; border: 1px solid #fff59d; } /* 黄色系で注意喚起 */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>入力チェック (Question 3-1)</h1>
+        <p>フォームに入力チェック（バリデーション）を実装しました。<br>
+           空欄や未来の日付などを入力して「登録」を押し、エラーが出るか確認してください。</p>
+
+        <div class="form-area" style="padding: 20px; border-radius: 5px; margin-bottom: 20px;">
+            <h3>書籍登録（出版日付き）</h3>
+            
+            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" th:object="${'TODO スコープ名を変えて下さい'}">
+                
+                <div style="margin-bottom: 15px;">
+                    <label>タイトル：</label>
+                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" 
+                           th:errorclass="is-invalid" placeholder="タイトルを入力">
+                    <div th:if="${'TODO タイトルに入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label>著者名：</label>
+                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" 
+                           th:errorclass="is-invalid" placeholder="著者を入力">
+                    <div th:if="${'TODO 著者名に入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label>出版日：</label>
+                    <input type="date" th:field="*{'TODO プロパティを設定して下さい'}" 
+                           th:errorclass="is-invalid">
+                    <div th:if="${'TODO 出版日に入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                </div>
+
+                <button type="submit">登録する</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">ID</th>
+                    <th style="width: 40%;">タイトル</th>
+                    <th style="width: 30%;">著者</th>
+                    <th style="width: 20%;">出版日</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
+                    <td th:text="${'TODO プロパティを設定して下さい'}" style="text-align: center;"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td th:text="${'TODO 出版日をyyyy//MM/dd形式で出力'}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(bookList)}" style="margin-top: 10px;">
+            登録データはありません。
+        </div>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q2-5/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q3-2/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>リダイレクト結果</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>リダイレクト結果 (redirect.html)</h1>
+        
+        <p class="message-box" th:text="doRedirectshowメソッドからRedirectDestメソッドへリダイレクトしました"></p>
+
+        <div class="description">
+            <p>確認ポイント：</p>
+            <ul>
+                <li>表示は <strong>redirect.html</strong> です。</li>
+                <li>URLが <strong>/q1-1/redirect-dest</strong> に変化しました。</li>
+            </ul>
+        </div>
+
+        <hr>
+        <div>
+            <a th:href="@{'TODO パスを変えて下さい'}">トップへ戻る</a>
+        </div>
+    </div>
+</body>
+</html>

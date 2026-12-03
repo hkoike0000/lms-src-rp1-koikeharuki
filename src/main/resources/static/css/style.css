@@ -1,0 +1,83 @@
+@charset "UTF-8";
+
+/* ページ全体の基本設定 */
+body {
+    /* フォントを標準的なゴシック体に設定 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    /* 画像右側の背景色をイメージした水色 */
+    background-color: #99bad4;
+    /* 基本の文字色 */
+    color: #333;
+    /* 余白のリセットと設定 */
+    margin: 0;
+    padding: 20px;
+    /* 画面中央にコンテンツを配置するための設定 (Flexbox) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* 画面の高さが足りなくても最低限画面いっぱいにする */
+}
+
+/* コンテンツを表示する白い領域 */
+.container {
+    background-color: #fff; /* 白背景 */
+    width: 100%;
+    max-width: 600px; /* 横幅の最大値を設定 */
+    padding: 30px; /* 内側の余白 */
+    border-radius: 10px; /* 角を丸くする */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* 軽く影をつけて浮かび上がらせる */
+}
+
+/* 見出し */
+h1 {
+    /* 画像のボタンの色に近い、少し濃い青をアクセントに */
+    color: #5a8fba;
+    font-size: 24px;
+    border-bottom: 2px solid #5a8fba; /* 下線 */
+    padding-bottom: 15px;
+    margin-top: 0;
+    text-align: center;
+}
+
+/* コントローラーから渡されたメッセージの表示エリア */
+.message-box {
+    background-color: #eef6fc; /* 薄い水色の背景 */
+    color: #0056b3; /* 濃い青文字 */
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 5px solid #5a8fba; /* 左側にアクセントの太線 */
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* 区切り線 */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #ddd; /* 薄いグレー */
+    margin: 25px 0;
+}
+
+/* 説明文の段落 */
+.description p {
+    font-weight: bold;
+    color: #555;
+}
+
+/* リスト */
+ul {
+    padding-left: 25px; /* 左側のインデント */
+}
+
+ul li {
+    margin-bottom: 10px; /* 各項目の下の余白 */
+    line-height: 1.6; /* 行間を少し広げて読みやすく */
+}
+
+/* リスト内の強調部分 */
+ul li strong {
+    color: #d9534f; /* 赤系で少し目立たせる */
+    background-color: #f9f2f4;
+    padding: 2px 4px;
+    border-radius: 3px;
+}

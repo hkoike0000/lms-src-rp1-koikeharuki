@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>GETとPOSTの違い</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<style>
+		/* フォームごとの枠線 */
+		.form-area {
+			border: 1px solid #ccc;
+			padding: 15px;
+			margin-bottom: 20px;
+			border-radius: 5px;
+		}
+
+		.form-label {
+			display: block;
+			margin-bottom: 5px;
+			font-weight: bold;
+		}
+
+		input[type="text"] {
+			padding: 5px;
+			width: 70%;
+		}
+
+		button {
+			padding: 6px 15px;
+			background-color: #5a8fba;
+			color: white;
+			border: none;
+			border-radius: 3px;
+			cursor: pointer;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<h1>GETとPOSTの比較</h1>
+
+		<p>適当な文字を入力して送信ボタンを押してください。</p>
+
+		<div class="form-area" style="background-color: #f9f9f9;">
+			<h3>① GET送信</h3>
+			<p style="font-size:0.9rem;">検索処理など、データの取得によく使われます。</p>
+			<form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+				<label class="form-label">入力値：</label>
+				<input type="text" name="'TODO 属性を変えて下さい'" placeholder="例: こんにちは">
+				<button type="submit">GETで送信</button>
+			</form>
+		</div>
+
+		<div class="form-area" style="background-color: #fff0f0;">
+			<h3>② POST送信</h3>
+			<p style="font-size:0.9rem;">登録・更新処理など、データの変更によく使われます。</p>
+			<form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+				<label class="form-label">入力値：</label>
+				<input type="text" name="'TODO 属性を変えて下さい'" placeholder="例: 秘密のパスワード">
+				<button type="submit">POSTで送信</button>
+			</form>
+		</div>
+
+		<hr>
+
+		<div style="text-align: center; margin-top: 20px;">
+			<a th:href="@{/q1-1/index}">&lt;&lt; 前の問題へ</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/}">ホームへ</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/q1-3/index}">次の問題へ &gt;&gt;</a>
+		</div>
+	</div>
+</body>
+
+</html>

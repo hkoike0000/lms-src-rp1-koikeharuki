@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>受信結果(Path)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>パス変数(REST)受信</h1>
+        
+        <div class="message-box">
+            <p>ID: <strong th:text="${'TODO スコープ名を変えて下さい'}"></strong></p>
+        </div>
+
+        <div class="description">
+            <p>解説 (result-path.html)：</p>
+            <ul>
+                <li>@PathVariableを使いました。URLの一部を変数として取得します。</li>
+                <li>URLバーを確認してください。URLの一部(パス)になっています。</li>
+            </ul>
+        </div>
+
+        <hr>
+        <a th:href="@{/q1-3/index}">戻る</a>
+    </div>
+</body>
+</html>

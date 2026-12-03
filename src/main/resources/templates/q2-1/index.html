@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>蔵書管理システム</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* テーブルの装飾 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #5a8fba;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        /* フォームの装飾 */
+        .form-area {
+            background-color: #eef6fc;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #cce5ff;
+        }
+        .form-row {
+            margin-bottom: 15px;
+        }
+        .form-row label {
+            display: inline-block;
+            width: 100px;
+            font-weight: bold;
+        }
+        .form-row input {
+            padding: 5px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>蔵書管理 (Question 2-1)</h1>
+        
+        <p>PostgreSQLを使用したデータ登録と一覧表示の実装です。<br>
+           ControllerからMapperを呼び出しています。</p>
+
+        <div class="form-area">
+            <h3>書籍登録（入荷処理）</h3>
+<!--     th:objectはDTOなどのJavaBeans形式のオブジェクトを取得する。ブロックの範囲内でth:fieldでオブジェクトのプロパティを取得できる。       -->
+            <form th:action="@{'TODO パスを変えて下さい'}" method="post" th:object="${'TODO スコープ名を変えて下さい'}">
+                <div class="form-row">
+                    <label>タイトル：</label>
+                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" placeholder="例: こころ" required>
+                </div>
+                <div class="form-row">
+                    <label>著者名：</label>
+                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" placeholder="例: 夏目漱石" required>
+                </div>
+                <button type="submit">図書館データベースに登録</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>蔵書一覧</h3>
+            
+            <p th:if="${#lists.isEmpty('TODO スコープ名を変えて下さい')}">現在、登録されている書籍はありません。</p>
+
+            <table th:unless="${#lists.isEmpty('TODO スコープ名を変えて下さい')}">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 50%;">タイトル</th>
+                        <th style="width: 40%;">著者</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
+                        <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                        <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                        <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q1-4/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q2-2/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

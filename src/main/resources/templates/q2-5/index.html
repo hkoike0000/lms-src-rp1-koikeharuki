@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>貸出管理機能</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .status-available { color: green; font-weight: bold; }
+        .status-lent { color: red; font-weight: bold; }
+        .action-form { display: inline-block; }
+        input[name="borrowerName"] { width: 120px; padding: 4px; }
+        
+        /* ボタンのデザイン */
+        .btn-lend { background-color: #5a8fba; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .btn-return { background-color: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        
+        /* テーブルのセル余白調整 */
+        th, td { padding: 12px 8px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>図書貸出・返却 (Question 2-5)</h1>
+        <p>「トランザクション」を学ぶ問題です。<br>
+           貸出・返却操作を行うと、内部で「本の状態更新」と「履歴記録」が同時に行われます。</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">ID</th>
+                    <th style="width: 30%;">タイトル</th>
+                    <th style="width: 20%;">著者</th>
+                    <th style="width: 20%;">状態</th> <th style="width: 25%;">アクション</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
+                    <td th:text="${'TODO プロパティを設定して下さい'}" style="text-align: center;"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    
+                    <td>
+                        <span th:if="${'TODO ステータスが貸出可能の場合'}" class="status-available">貸出可</span>
+                        <span th:if="${'TODO ステータスが貸出中の場合'}" class="status-lent">貸出中</span>
+                        
+                        <div th:if="${'TODO ステータスが貸出中の場合'}" style="font-size:0.85em; color:#555; margin-top:4px;">
+                            (貸出者名: <span th:text="${'TODO プロパティを設定して下さい'}"></span>)
+                        </div>
+                    </td>
+
+                    <td>
+                        <div th:if="${'TODO ステータスが貸出可能の場合'}">
+                            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" class="action-form">
+                                <input type="hidden" name="'TODO 属性を変えて下さい'" th:value="${'TODO プロパティを設定して下さい'}">
+                                <input type="text" name="'TODO 属性を変えて下さい'" placeholder="名前を入力" required>
+                                <button type="submit" class="btn-lend">借りる</button>
+                            </form>
+                        </div>
+
+                        <div th:if="${'TODO ステータスが貸出中の場合'}">
+                            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" class="action-form">
+                                <input type="hidden" name="'TODO 属性を変えて下さい'" th:value="${'TODO プロパティを設定して下さい'}">
+                                <button type="submit" class="btn-return">返却する</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q2-4/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q3-1/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

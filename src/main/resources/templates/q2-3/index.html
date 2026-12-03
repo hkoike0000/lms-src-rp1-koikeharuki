@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>蔵書検索</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* 検索フォームの装飾 */
+        .search-area {
+            background-color: #f2f2f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        /* カテゴリなしの場合の文字色 */
+        .no-category {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>蔵書検索と結合 (Question 2-3)</h1>
+        
+        <p>外部結合(LEFT JOIN)により、カテゴリ未設定の本も表示されます。<br>
+           また、MyBatisの動的SQLにより、検索ワード有無でSQLが変化します。<br>
+           検索ワードを入力しなかった場合は全件表示されます。</p>
+
+        <form th:action="@{'TODO パスを変えて下さい'}" method="get" class="search-area">
+            <label>キーワード検索：</label>
+            <input type="text" name="'TODO 属性値を変えて下さい'" th:value="${'TODO スコープ名を変えて下さい'}" placeholder="タイトルまたは著者名で検索">
+            <button type="submit">検索</button>
+            <a th:href="@{/q2-3/index}" style="margin-left: 10px; font-size: 0.9em;">クリア</a>
+        </form>
+
+        <hr>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>著者</th>
+                    <th style="background-color: #66a3cc;">カテゴリ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${bookList}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td>
+                        <span th:if="${book.categoryName != null}" 
+                              th:text="${book.categoryName}"></span>
+                        
+                        <span th:if="${book.categoryName == null}" 
+                              class="no-category">（未分類）</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p th:if="${#lists.isEmpty(bookList)}" style="color:red; text-align:center;">
+            該当する書籍は見つかりませんでした。
+        </p>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q2-2/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q2-4/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

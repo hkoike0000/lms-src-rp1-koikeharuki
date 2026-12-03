@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JSによる期限チェック</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* 期限切れの行を目立たせるスタイル */
+        .overdue-row {
+            background-color: #ffe6e6 !important; /* 薄い赤色 */
+            border: 2px solid #ff4d4d;
+        }
+        .overdue-text {
+            color: #cc0000;
+            font-weight: bold;
+        }
+        
+        /* その他のスタイルは共通 */
+        .status-available { color: green; font-weight: bold; }
+        .status-lent { color: red; font-weight: bold; }
+        .action-form { display: inline-block; }
+        input[name="borrowerName"] { width: 100px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript導入 (Question 3-2)</h1>
+        <p>画面表示時にJavaScriptが動作し、返却期限（1週間）を過ぎている本があるかチェックします。</p>
+
+        <table id="bookTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>著者</th>
+                    <th>状態</th>
+                    <th>アクション</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${bookList}" class="book-row"
+                    th:data-due-date="${book.dueDate}"> 
+                    <td th:text="${book.id}" style="text-align: center;"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    
+                    <td>
+                        <span th:if="${book.status == 'AVAILABLE'}" class="status-available">貸出可</span>
+                        <span th:if="${book.status == 'LENT'}" class="status-lent">貸出中</span>
+                        
+                        <div th:if="${book.status == 'LENT'}">
+                            <small>借主: <span th:text="${book.borrowerName}"></span></small><br>
+                            <small>期限: <span th:text="${book.dueDate}"></span></small>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div th:if="${book.status == 'AVAILABLE'}">
+                            <form th:action="@{/q3-2/lend}" method="post" class="action-form">
+                                <input type="hidden" name="bookId" th:value="${book.id}">
+                                <input type="text" name="borrowerName" placeholder="名前" required>
+                                <button type="submit">借りる</button>
+                            </form>
+                        </div>
+                        <div th:if="${book.status == 'LENT'}">
+                            <form th:action="@{/q3-2/return}" method="post" class="action-form">
+                                <input type="hidden" name="bookId" th:value="${book.id}">
+                                <button type="submit">返却</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q3-1/index}">&lt;&lt; 前の問題へ</a>
+            | <a th:href="@{/}">ホームへ</a>
+        </div>
+    </div>
+
+    <script>
+        // 画面読み込み完了時に実行
+        window.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. 今日の日付を取得 (時間は00:00:00にリセットして日付のみ比較)
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            // 2. すべての行(.book-row)を取得
+            const rows = document.querySelectorAll('.book-row');
+            let hasOverdueBook = false;//返却日を過ぎているかどうかの判定変数
+
+            rows.forEach(function(row) {
+                // data-due-date 属性の値を取得
+                const dueDateStr = row.getAttribute('data-due-date');
+                
+                // 日付が入っている場合のみチェック (貸出可の本は空なので無視される)
+                if (dueDateStr) {
+                    const dueDate = new Date(dueDateStr);
+                    
+                    // 期限 < 今日 なら超過
+                    if (dueDate < today) {
+                        // 強調表示クラスを追加
+                        row.classList.add('overdue-row');
+                        hasOverdueBook = true;
+                        
+                        // ついでに「期限切れ！」の文字を追加してみる(DOM操作)
+                        const statusCell = row.cells[3]; // 状態列
+                        const warningSpan = document.createElement('div');
+                        warningSpan.textContent = "⚠ 返却期限切れ";
+                        warningSpan.className = "overdue-text";
+                        statusCell.appendChild(warningSpan);
+                    }
+                }
+            });
+
+            // 3. 超過本があった場合、ダイアログを表示
+            if (hasOverdueBook) {
+                alert("【警告】\n返却期限を超過している書籍があります。\n速やかに返却手続きを行ってください。");
+            }
+        });
+    </script>
+</body>
+</html>

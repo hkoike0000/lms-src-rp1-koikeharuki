@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Q1_1フォワード結果</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>フォワード結果 (forward.html)</h1>
+        
+        <p class="message-box" th:text="doForwardメソッドからshowForwardDestメソッドへ内部転送しました"></p>
+
+        <div class="description">
+            <p>確認ポイント：</p>
+            <ul>
+                <li>表示は <strong>forward.html</strong> です。</li>
+                <li>URLは <strong>/q1-1/do-forward</strong> のままです。</li>
+            </ul>
+        </div>
+
+        <hr>
+        <div>
+            <a th:href="@{'TODO パスを変えて下さい'}">トップへ戻る</a>
+        </div>
+    </div>
+</body>
+</html>

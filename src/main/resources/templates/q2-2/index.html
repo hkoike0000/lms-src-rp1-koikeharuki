@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>蔵書管理(更新)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #5a8fba; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        
+        /* 編集ボタンのデザイン */
+        .btn-edit {
+            background-color: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .btn-edit:hover { background-color: #e0a800; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>書籍データの更新 (Question 2-2)</h1>
+        <p>一覧から編集したい書籍の「編集」ボタンを押してください。</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">ID</th>
+                    <th style="width: 40%;">タイトル</th>
+                    <th style="width: 30%;">著者</th>
+                    <th style="width: 20%;">操作</th> </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                    <td style="text-align: center;">
+                        <a th:href="@{'TODO パスを変えて下さい'}" class="btn-edit">編集</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(bookList)}" style="margin-top:20px;">
+            <p>※データがありません。<a th:href="@{/q2-1/index}">Q2-1で登録</a>してください。</p>
+        </div>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q2-1/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q2-3/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

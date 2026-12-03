@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>送信結果(POST)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>送信結果 (POST)</h1>
+        
+        <div class="message-box">
+            受け取った値：<span th:text="${'TODO スコープ名を変えて下さい'}" style="font-size: 1.2em; color: black;"></span>
+        </div>
+
+        <div class="description">
+            <p>解説：</p>
+            <ul>
+                <li>この画面は <strong>result-post.html</strong> です。</li>
+                <li>ブラウザのURLバーを見てください。</li>
+                <li>
+                    <strong>データは見えません。</strong>（URLがスッキリしています）<br>
+                    POSTリクエストでは、データは「リクエストボディ」という見えない場所に格納されて送られます。
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+        <a th:href="@{/q1-2/index}">もう一度試す</a>
+    </div>
+</body>
+</html>

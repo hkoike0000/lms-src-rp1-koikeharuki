@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>スコープ実験 入力</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Question 1-4: 3種のスコープ</h1>
+        <p>スコープ（データの有効範囲）の違いを実験します。<br>
+           好きな言葉を入力して登録ボタンを押してください。</p>
+
+        <form th:action="@{'TODO スコープ名を変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+            <label>実験する文字：</label>
+            <input type="text" name="'TODO 属性値を変えて下さい'" placeholder="例: テストデータ">
+            <button type="submit">登録してリダイレクト</button>
+        </form>
+
+        <div class="description">
+            <p>処理の流れ：</p>
+            <ol>
+                <li>入力値をサーバーへ送信(POST)</li>
+                <li>サーバー側で、<strong>リクエスト</strong>、<strong>セッション</strong>、<strong>フラッシュ</strong>の3箇所に保存</li>
+                <li>結果画面へリダイレクト(画面遷移)</li>
+            </ol>
+        </div>
+
+        <hr>
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q1-3/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q2-1/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

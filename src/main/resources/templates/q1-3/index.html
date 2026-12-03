@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>パラメータ取得練習</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .test-case {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .test-case h3 { margin-top: 0; color: #5a8fba; }
+        input { padding: 5px; margin: 5px 0; display: block; width: 100%; max-width: 300px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>パラメータ取得 3パターン</h1>
+
+        <div class="test-case">
+            <h3>① クエリストリング (@RequestParam)</h3>
+            <p>従来のWebサイトでよく見る形式です。<br><code>?id=xxx</code> の形式で送ります。</p>
+            <a th:href="@{'TODO パスを変えて下さい'}">ID=A001 を送信する</a>
+        </div>
+
+        <div class="test-case">
+            <h3>② パス変数 / REST (@PathVariable)</h3>
+            <p>URL自体がIDを表すスマートな形式です。<br><code>/A001</code> の形式で送ります。</p>
+            <a th:href="@{'TODO パスを変えて下さい'}">ID=B002 を送信する</a>
+        </div>
+
+        <div class="test-case">
+            <h3>③ Formクラス (@ModelAttribute)</h3>
+            <p>入力項目が多い場合、Javaのクラスにまとめて受け取ります。</p>
+            
+            <form th:action="@{'TODO パスを変えて下さい'}" method="post">
+                <label>ID:</label>
+                <input type="text" name="'TODO 属性値を変えて下さい'" value="C003">
+                
+                <label>メール:</label>
+                <input type="text" name="'TODO 属性値を変えて下さい'" value="demo@example.com">
+                
+                <label>パスワード:</label>
+                <input type="password" name="'TODO 属性値を変えて下さい'" value="pass1234">
+                
+                <button type="submit" style="margin-top:10px;">Formで送信</button>
+            </form>
+        </div>
+
+<hr>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/q1-2/index}">&lt;&lt; 前の問題へ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/}">ホームへ</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/q1-4/index}">次の問題へ &gt;&gt;</a>
+        </div>
+    </div>
+</body>
+</html>

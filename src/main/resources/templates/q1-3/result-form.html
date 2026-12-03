@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>受信結果(Form)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="Formクラス受信"></h1>
+        
+        <div class="message-box">
+            <p>ID: <strong th:text="${'TODO 属性を変えて下さい'}"></strong></p>
+            <p>Mail: <strong th:text="${'TODO 属性を変えて下さい'}"></strong></p>
+            <p>Pass: <strong th:text="${'TODO 属性を変えて下さい'}"></strong></p>
+        </div>
+
+        <div class="description">
+            <p>解説 (result-form.html)：</p>
+            <ul>
+                <li>Formクラスを使いました。項目の名前(name属性)とフィールド名が一致する場所に自動で値が入ります。</li>
+                <li>POST送信されたため、URLにデータは表示されていません。</li>
+            </ul>
+        </div>
+
+        <hr>
+        <a th:href="@{/q1-3/index}">戻る</a>
+    </div>
+</body>
+</html>

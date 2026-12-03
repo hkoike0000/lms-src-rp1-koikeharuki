@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>スコープ実験 結果</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<style>
+		.scope-box {
+			border: 1px solid #ccc;
+			padding: 10px;
+			margin-bottom: 10px;
+			border-radius: 5px;
+		}
+
+		.alive {
+			color: green;
+			font-weight: bold;
+		}
+
+		.dead {
+			color: red;
+			font-weight: bold;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<h1>スコープ確認結果</h1>
+
+		<div class="scope-box" style="background-color: #fff5f5;">
+			<h3>1. リクエストスコープ (Request)</h3>
+			<p>値： <span th:text="${'TODO 属性値を変えて下さい'} ?: '（データなし）'" th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p class="description">
+				<small>解説：リダイレクトすると新しいリクエストになるため、前のデータは消えます。</small>
+			</p>
+		</div>
+
+		<div class="scope-box" style="background-color: #fffde7;">
+			<h3>2. フラッシュスコープ (Flash)</h3>
+			<p>値： <span th:text="${'TODO 属性値を変えて下さい'} ?: '（データなし）'" th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p class="description">
+				<small>解説：リダイレクトしても「1回だけ」維持されます。<br>
+					<strong>F5(更新)を押して、もう一度この画面を表示してみてください。消えるはずです。</strong></small>
+			</p>
+		</div>
+
+		<div class="scope-box" style="background-color: #e8f5e9;">
+			<h3>3. セッションスコープ (Session)</h3>
+			<p>値： <span th:text="${'TODO 属性を変えて下さい'} ?: '（データなし）'"
+					th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p class="description">
+				<small>解説：ブラウザを閉じるまで（またはタイムアウトまで）ずっと残ります。またブラウザにはCOOKIEという小さなデータを保存する仕組みがあります。SESSION_IDもCOOKIEに保存されています。</small>
+			</p>
+		</div>
+
+		<hr>
+
+		<p style="text-align: center;">
+			<a th:href="@{/q1-4/result}" class="button">この画面を更新(リロード)してみる</a>
+		</p>
+
+		<hr>
+		<div style="text-align: center; margin-top: 20px;">
+			<a th:href="@{/q1-4/index}">&lt;&lt; 入力画面へ戻る</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/}">ホームへ</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/q2-1/index}">次の問題へ &gt;&gt;</a>
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.sss.training.q3_2_extra.LibraryMapper3_2_extra">
+
+    <select id="selectAllBooks" resultType="jp.co.sss.training.q3_2_extra.BookLendingDTO3_2">
+        SELECT
+            b.id,
+            b.title,
+            b.author,
+            b.status,
+            l.borrower_name AS borrowerName,
+            l.due_date AS dueDate
+        FROM
+            books_3_2 b
+        LEFT JOIN
+            lending_logs_3_2 l
+        ON
+            b.id = l.book_id 
+            AND l.return_date IS NULL
+        ORDER BY
+            b.id
+    </select>
+
+    <insert id="insertLendingLog" parameterType="jp.co.sss.training.q3_2_extra.LendingLog3_2">
+        INSERT INTO lending_logs_3_2 (book_id, borrower_name, lending_date, due_date)
+        VALUES (#{bookId}, #{borrowerName}, #{lendingDate}, #{dueDate})
+    </insert>
+
+    <update id="updateBookStatus">
+        UPDATE books_3_2 SET status = #{status} WHERE id = #{id}
+    </update>
+    
+    <update id="updateReturnDate">
+        UPDATE lending_logs_3_2 SET return_date = CURRENT_DATE 
+        WHERE book_id = #{bookId} AND return_date IS NULL
+    </update>
+</mapper>
