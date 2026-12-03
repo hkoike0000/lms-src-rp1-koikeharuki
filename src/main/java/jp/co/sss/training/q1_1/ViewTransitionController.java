@@ -19,4 +19,11 @@ public class ViewTransitionController {
 	public String showForwardDest() {
 		return "q1-1/forward";
 	}
+	
+	@RequestMapping("/q1-1/do-redirect")
+	public String doRedirect() {
+		return "redirect:/q1-1/redirect-dest";
+	}
+	
+	
 }
