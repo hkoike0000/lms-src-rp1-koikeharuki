@@ -9,7 +9,7 @@
     <div class="container">
         <h1>リダイレクト結果 (redirect.html)</h1>
         
-        <p class="message-box" th:text="doRedirectshowメソッドからRedirectDestメソッドへリダイレクトしました"></p>
+        <p class="message-box" th:text="doRedirectメソッドからリダイレクトし、showRedirectDestメソッドでリダイレクト先画面を表示しました"></p>
 
         <div class="description">
             <p>確認ポイント：</p>
@@ -21,7 +21,7 @@
 
         <hr>
         <div>
-            <a th:href="@{'TODO パスを変えて下さい'}">トップへ戻る</a>
+            <a th:href="@{/q1-1/index}">トップへ戻る</a>
         </div>
     </div>
 </body>
