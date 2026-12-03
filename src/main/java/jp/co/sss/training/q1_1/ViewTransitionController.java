@@ -9,4 +9,9 @@ public class ViewTransitionController {
 	public String showIndex() {
 		return "q1-1/index";
 	}
+	
+	@RequestMapping("/q1-1/do-forward")
+		public String doForward() {
+		return "forward:/q1-1/forward-dest";
+	}
 }
