@@ -45,9 +45,9 @@
 		<div class="form-area" style="background-color: #f9f9f9;">
 			<h3>① GET送信</h3>
 			<p style="font-size:0.9rem;">検索処理など、データの取得によく使われます。</p>
-			<form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+			<form th:action="@{/q1-2/do-get}" method="get">
 				<label class="form-label">入力値：</label>
-				<input type="text" name="'TODO 属性を変えて下さい'" placeholder="例: こんにちは">
+				<input type="text" name="inputText" placeholder="例: こんにちは">
 				<button type="submit">GETで送信</button>
 			</form>
 		</div>
@@ -55,9 +55,9 @@
 		<div class="form-area" style="background-color: #fff0f0;">
 			<h3>② POST送信</h3>
 			<p style="font-size:0.9rem;">登録・更新処理など、データの変更によく使われます。</p>
-			<form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+			<form th:action="@{/q1-2/do-post}" method="post">
 				<label class="form-label">入力値：</label>
-				<input type="text" name="'TODO 属性を変えて下さい'" placeholder="例: 秘密のパスワード">
+				<input type="text" name="inputText" placeholder="例: 秘密のパスワード">
 				<button type="submit">POSTで送信</button>
 			</form>
 		</div>
