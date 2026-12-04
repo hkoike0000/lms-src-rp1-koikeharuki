@@ -1,0 +1,13 @@
+package jp.co.sss.training.q1_2;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+@Controller
+public class MethodTestController {
+	@RequestMapping(path="/q1-2/index", method=RequestMethod.GET)
+	public String showForm() {
+		return "/q1-2/index";
+	}
+}
