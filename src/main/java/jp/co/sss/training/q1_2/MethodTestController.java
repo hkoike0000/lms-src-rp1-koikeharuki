@@ -12,9 +12,15 @@ public class MethodTestController {
 		return "/q1-2/index";
 	}
 	
-	@RequestMapping(path="q1-2/result-get", method=RequestMethod.GET)
+	@RequestMapping(path="q1-2/do-get", method=RequestMethod.GET)
 	public String doGet(String inputText,Model model) {
 		model.addAttribute("receivedValue", inputText);
 		return "q1-2/result-get";
+	}
+	
+	@RequestMapping(path="q1-2/do-post", method=RequestMethod.POST)
+	public String doPost(String inputText,Model model) {
+		model.addAttribute("receivedValue", inputText);
+		return "q1-2/result-post";
 	}
 }
