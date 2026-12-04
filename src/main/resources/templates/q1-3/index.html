@@ -22,28 +22,28 @@
         <div class="test-case">
             <h3>① クエリストリング (@RequestParam)</h3>
             <p>従来のWebサイトでよく見る形式です。<br><code>?id=xxx</code> の形式で送ります。</p>
-            <a th:href="@{'TODO パスを変えて下さい'}">ID=A001 を送信する</a>
+            <a th:href="@{/q1-3/query-string(id='A001')}">ID=A001 を送信する</a>
         </div>
 
         <div class="test-case">
             <h3>② パス変数 / REST (@PathVariable)</h3>
             <p>URL自体がIDを表すスマートな形式です。<br><code>/A001</code> の形式で送ります。</p>
-            <a th:href="@{'TODO パスを変えて下さい'}">ID=B002 を送信する</a>
+            <a th:href="@{/q1-3/path-variable/{id}(id='B002')}">ID=B002 を送信する</a>
         </div>
 
         <div class="test-case">
             <h3>③ Formクラス (@ModelAttribute)</h3>
             <p>入力項目が多い場合、Javaのクラスにまとめて受け取ります。</p>
             
-            <form th:action="@{'TODO パスを変えて下さい'}" method="post">
+            <form th:action="@{/q1-3/form-binding}" method="post">
                 <label>ID:</label>
-                <input type="text" name="'TODO 属性値を変えて下さい'" value="C003">
+                <input type="text" name="id" value="C003">
                 
                 <label>メール:</label>
-                <input type="text" name="'TODO 属性値を変えて下さい'" value="demo@example.com">
+                <input type="text" name="mail" value="demo@example.com">
                 
                 <label>パスワード:</label>
-                <input type="password" name="'TODO 属性値を変えて下さい'" value="pass1234">
+                <input type="password" name="password" value="pass1234">
                 
                 <button type="submit" style="margin-top:10px;">Formで送信</button>
             </form>
