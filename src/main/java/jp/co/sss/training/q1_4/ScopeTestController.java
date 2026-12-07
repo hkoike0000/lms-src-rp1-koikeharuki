@@ -24,7 +24,7 @@ public class ScopeTestController {
 		session.setAttribute("sesScope", inputString + " (Session)");
 		return "redirect:/q1-4/result";
 	}
-	
+
 	@RequestMapping(path = "/q1-4/result", method = RequestMethod.GET)
 	public String result() {
 		return "q1-4/result";

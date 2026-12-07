@@ -11,9 +11,9 @@
         <p>スコープ（データの有効範囲）の違いを実験します。<br>
            好きな言葉を入力して登録ボタンを押してください。</p>
 
-        <form th:action="@{'TODO スコープ名を変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'">
+        <form th:action="@{/q1-4/register}" method="post">
             <label>実験する文字：</label>
-            <input type="text" name="'TODO 属性値を変えて下さい'" placeholder="例: テストデータ">
+            <input type="text" name="inputString" placeholder="例: テストデータ">
             <button type="submit">登録してリダイレクト</button>
         </form>
 
