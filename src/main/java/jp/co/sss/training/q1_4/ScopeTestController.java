@@ -19,9 +19,14 @@ public class ScopeTestController {
 	@RequestMapping(path = "/q1-4/register", method = RequestMethod.POST)
 	public String register(@RequestParam() String inputString, HttpSession session,
 			RedirectAttributes redirectAttributes, Model model) {
-		model.addAttribute("reqScope",inputString + " (Request)");
-		model.addAttribute("flashScope",inputString + " (Flash)");
-		model.addAttribute("sesScope",inputString + " (Session)");
-		return "/q1-4/register";
+		model.addAttribute("reqScope", inputString + " (Request)");
+		redirectAttributes.addFlashAttribute("flashScope", inputString + " (Flash)");
+		session.setAttribute("sesScope", inputString + " (Session)");
+		return "redirect:/q1-4/result";
+	}
+	
+	@RequestMapping(path = "/q1-4/result", method = RequestMethod.GET)
+	public String result() {
+		return "q1-4/result";
 	}
 }
