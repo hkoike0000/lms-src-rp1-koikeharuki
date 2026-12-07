@@ -31,7 +31,7 @@
 
 		<div class="scope-box" style="background-color: #fff5f5;">
 			<h3>1. リクエストスコープ (Request)</h3>
-			<p>値： <span th:text="${'TODO 属性値を変えて下さい'} ?: '（データなし）'" th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p>値： <span th:text="${reqScope} ?: '（データなし）'" th:class="${reqScope} ? 'alive' : 'dead'"></span></p>
 			<p class="description">
 				<small>解説：リダイレクトすると新しいリクエストになるため、前のデータは消えます。</small>
 			</p>
@@ -39,7 +39,7 @@
 
 		<div class="scope-box" style="background-color: #fffde7;">
 			<h3>2. フラッシュスコープ (Flash)</h3>
-			<p>値： <span th:text="${'TODO 属性値を変えて下さい'} ?: '（データなし）'" th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p>値： <span th:text="${flashScope} ?: '（データなし）'" th:class="${flashScope} ? 'alive' : 'dead'"></span></p>
 			<p class="description">
 				<small>解説：リダイレクトしても「1回だけ」維持されます。<br>
 					<strong>F5(更新)を押して、もう一度この画面を表示してみてください。消えるはずです。</strong></small>
@@ -48,8 +48,8 @@
 
 		<div class="scope-box" style="background-color: #e8f5e9;">
 			<h3>3. セッションスコープ (Session)</h3>
-			<p>値： <span th:text="${'TODO 属性を変えて下さい'} ?: '（データなし）'"
-					th:class="${'TODO 属性を変えて下さい'} ? 'alive' : 'dead'"></span></p>
+			<p>値： <span th:text="${session.sesScope} ?: '（データなし）'"
+					th:class="${session.sesScope} ? 'alive' : 'dead'"></span></p>
 			<p class="description">
 				<small>解説：ブラウザを閉じるまで（またはタイムアウトまで）ずっと残ります。またブラウザにはCOOKIEという小さなデータを保存する仕組みがあります。SESSION_IDもCOOKIEに保存されています。</small>
 			</p>
