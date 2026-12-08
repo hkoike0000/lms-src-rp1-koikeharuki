@@ -20,11 +20,11 @@
         <p>Q2-3と同じ機能ですが、内部設計が進化しています。<br>
            Controller -> Service -> Mapper の順に処理が委譲されています。</p>
 
-        <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" class="search-area">
+        <form th:action="@{/q2-4/index}" method="get" class="search-area">
             <label>キーワード検索：</label>
-            <input type="text" name="'TODO 属性を変えて下さい'" th:value="${'TODO スコープ名を変えて下さい'}" placeholder="タイトルなど">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="タイトルなど">
             <button type="submit">検索</button>
-            <a th:href="@{'TODO パスを変えて下さい'}" style="margin-left: 10px;">クリア</a>
+            <a th:href="@{/q2-4/index}" style="margin-left: 10px;">クリア</a>
         </form>
 
         <hr>
@@ -39,14 +39,14 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                <tr th:each="book : ${bookList}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
                     <td>
-                        <span th:if="${'TODO カテゴリ名がNULLでない場合'}" 
+                        <span th:if="${book.categoryName != null}" 
                               th:text="${book.categoryName}"></span>
-                        <span th:if="${'TODO カテゴリ名がNULLの場合'}" 
+                        <span th:if="${book.categoryName == null}" 
                               style="color:#ccc;">（未設定）</span>
                     </td>
                 </tr>

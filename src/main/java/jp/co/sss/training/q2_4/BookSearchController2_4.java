@@ -26,4 +26,3 @@ public class BookSearchController2_4 {
         return "q2-4/index";
     }
 }
-}
