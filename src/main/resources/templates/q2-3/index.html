@@ -36,9 +36,9 @@
            また、MyBatisの動的SQLにより、検索ワード有無でSQLが変化します。<br>
            検索ワードを入力しなかった場合は全件表示されます。</p>
 
-        <form th:action="@{'TODO パスを変えて下さい'}" method="get" class="search-area">
+        <form th:action="@{/q2-3/index}" method="get" class="search-area">
             <label>キーワード検索：</label>
-            <input type="text" name="'TODO 属性値を変えて下さい'" th:value="${'TODO スコープ名を変えて下さい'}" placeholder="タイトルまたは著者名で検索">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="タイトルまたは著者名で検索">
             <button type="submit">検索</button>
             <a th:href="@{/q2-3/index}" style="margin-left: 10px; font-size: 0.9em;">クリア</a>
         </form>
