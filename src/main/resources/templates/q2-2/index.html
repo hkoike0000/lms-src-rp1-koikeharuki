@@ -37,12 +37,12 @@
                     <th style="width: 20%;">操作</th> </tr>
             </thead>
             <tbody>
-                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
+                <tr th:each="book : ${bookList}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
                     <td style="text-align: center;">
-                        <a th:href="@{'TODO パスを変えて下さい'}" class="btn-edit">編集</a>
+                        <a th:href="@{/q2-2/edit/{id}(id=${book.id})}" class="btn-edit">編集</a>
                     </td>
                 </tr>
             </tbody>
