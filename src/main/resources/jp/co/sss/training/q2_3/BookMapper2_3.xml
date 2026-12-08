@@ -4,7 +4,35 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="jp.co.sss.training.q2_3.BookMapper2_3">
-<!--TODO ここから記述してください-->
+	<select id="findByKeyword"
+		resultType="jp.co.sss.training.q2_3.Book2_3">
+		SELECT
+		b.id,
+		b.title,
+		b.author,
+		b.category_id AS categoryId,
+		c.name AS
+		categoryName
+		FROM
+		books_2_3 b
+		LEFT JOIN
+		categories_2_3 c
+		ON
+		b.category_id =
+		c.id
 
+		<where>
+			<if test="keyword != null and keyword != ''">
+				AND (
+				b.title LIKE CONCAT('%', #{keyword}, '%')
+				OR
+				b.author
+				LIKE CONCAT('%', #{keyword}, '%')
+				)
+			</if>
+		</where>
 
+		ORDER BY
+		b.id
+	</select>
 </mapper>
