@@ -5,7 +5,7 @@ import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public class BookMapper3_1 {
+public interface BookMapper3_1 {
 	
 	List<Book3_1> findAll();
 

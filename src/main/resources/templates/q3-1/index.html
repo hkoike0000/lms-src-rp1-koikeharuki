@@ -22,27 +22,27 @@
         <div class="form-area" style="padding: 20px; border-radius: 5px; margin-bottom: 20px;">
             <h3>書籍登録（出版日付き）</h3>
             
-            <form th:action="@{'TODO パスを変えて下さい'}" method="'TODO 送信メソッドを変えて下さい'" th:object="${'TODO スコープ名を変えて下さい'}">
+            <form th:action="@{/q3-1/add}" method="post" th:object="${bookForm}">
                 
                 <div style="margin-bottom: 15px;">
                     <label>タイトル：</label>
-                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" 
+                    <input type="text" th:field="*{title}" 
                            th:errorclass="is-invalid" placeholder="タイトルを入力">
-                    <div th:if="${'TODO タイトルに入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger"></div>
                 </div>
 
                 <div style="margin-bottom: 15px;">
                     <label>著者名：</label>
-                    <input type="text" th:field="*{'TODO プロパティを設定して下さい'}" 
+                    <input type="text" th:field="*{author}" 
                            th:errorclass="is-invalid" placeholder="著者を入力">
-                    <div th:if="${'TODO 著者名に入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                    <div th:if="${#fields.hasErrors('author')}" th:errors="*{author}" class="text-danger"></div>
                 </div>
 
                 <div style="margin-bottom: 15px;">
                     <label>出版日：</label>
-                    <input type="date" th:field="*{'TODO プロパティを設定して下さい'}" 
+                    <input type="date" th:field="*{publishedDate}" 
                            th:errorclass="is-invalid">
-                    <div th:if="${'TODO 出版日に入力エラーがある場合'}" th:errors="*{'TODO プロパティを設定して下さい'}" class="text-danger"></div>
+                    <div th:if="${#fields.hasErrors('publishedDate')}" th:errors="*{publishedDate}" class="text-danger"></div>
                 </div>
 
                 <button type="submit">登録する</button>
@@ -61,11 +61,11 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="book : ${'TODO スコープ名を変えて下さい'}">
-                    <td th:text="${'TODO プロパティを設定して下さい'}" style="text-align: center;"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO プロパティを設定して下さい'}"></td>
-                    <td th:text="${'TODO 出版日をyyyy//MM/dd形式で出力'}"></td>
+                <tr th:each="book : ${bookList}">
+                    <td th:text="${book.id}" style="text-align: center;"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${#temporals.format(book.publishedDate, 'yyyy/MM/dd')}"></td>
                 </tr>
             </tbody>
         </table>
