@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 @Mapper
-public class BookMapper2_4 {
+public interface BookMapper2_4 {
 	
 	List<BookDisplayDTO> findByKeyword(@Param("keyword") String keyword);
 

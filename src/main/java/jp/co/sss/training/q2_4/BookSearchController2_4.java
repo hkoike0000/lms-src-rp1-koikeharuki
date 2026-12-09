@@ -14,7 +14,7 @@ public class BookSearchController2_4 {
 	@Autowired
     private BookService2_4 bookService;
 
-    @RequestMapping(path = "/2-4/index", method = RequestMethod.GET)
+    @RequestMapping(path = "/q2-4/index", method = RequestMethod.GET)
     public String index(String keyword, Model model) {
 
 
