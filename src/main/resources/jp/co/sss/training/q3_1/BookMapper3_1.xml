@@ -2,6 +2,22 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="jp.co.sss.training.q3_1.BookMapper3_1">
-<!--TODO ここから記述してください-->
+	<select id="findAll"
+		resultType="jp.co.sss.training.q3_1.Book3_1">
+		SELECT
+		id,
+		title,
+		author,
+		published_date AS publishedDate
+		FROM
+		books_3_1
+		ORDER BY id
+	</select>
+
+	<insert id="insert"
+		parameterType="jp.co.sss.training.q3_1.Book3_1">
+		INSERT INTO books_3_1 (title, author, published_date)
+		VALUES (#{title}, #{author}, #{publishedDate})
+	</insert>
 
 </mapper>
