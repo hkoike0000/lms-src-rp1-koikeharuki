@@ -73,6 +73,27 @@ public class StudentAttendanceService {
 		return attendanceManagementDtoList;
 	}
 
+	public boolean notEnterCheck() {
+
+		List<AttendanceManagementDto> attendanceManagementDtoList = getAttendanceManagement(
+				loginUserDto.getCourseId(),
+				loginUserDto.getLmsUserId());
+		
+		Date trainingDate = attendanceUtil.getTrainingDate();
+		
+		for (int i = 0; i < attendanceManagementDtoList.size(); i++) {
+			
+			AttendanceManagementDto dto = attendanceManagementDtoList.get(i);
+
+			if (dto.getTrainingDate().before(trainingDate)
+					&& dto.getStudentAttendanceId() == null) {
+				return true;
+			}
+		}
+		
+		return false;
+	}
+
 	/**
 	 * 出退勤更新前のチェック
 	 * 
