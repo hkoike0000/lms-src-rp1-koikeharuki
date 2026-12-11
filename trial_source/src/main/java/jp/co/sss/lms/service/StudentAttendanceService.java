@@ -73,25 +73,24 @@ public class StudentAttendanceService {
 		return attendanceManagementDtoList;
 	}
 
+	/**
+	 * 過去日の勤怠未入力チェック
+	 *
+	 * @return 未入力の勤怠がある場合true
+	 */
 	public boolean notEnterCheck() {
 
-		List<AttendanceManagementDto> attendanceManagementDtoList = getAttendanceManagement(
-				loginUserDto.getCourseId(),
-				loginUserDto.getLmsUserId());
-		
+		// 現在の日にちを取得
 		Date trainingDate = attendanceUtil.getTrainingDate();
-		
-		for (int i = 0; i < attendanceManagementDtoList.size(); i++) {
-			
-			AttendanceManagementDto dto = attendanceManagementDtoList.get(i);
 
-			if (dto.getTrainingDate().before(trainingDate)
-					&& dto.getStudentAttendanceId() == null) {
-				return true;
-			}
-		}
-		
-		return false;
+		// 勤怠情報の未入力件数を取得
+		Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
+				loginUserDto.getLmsUserId(),
+				Constants.DB_FLG_FALSE,
+				trainingDate);
+
+		// 未入力件数が1件以上の場合true
+		return notEnterCount > 0;
 	}
 
 	/**
