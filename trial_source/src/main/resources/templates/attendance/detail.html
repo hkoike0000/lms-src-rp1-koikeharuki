@@ -18,9 +18,7 @@
 		</th:block>
 		
 		<h2>勤怠管理</h2>
-		<script th:if="${notEnterCheck}">
-			alert('過去の勤怠に未入力があります。');
-			</script>
+	
 
 	<!-- エラーメッセージ -->
 	<th:block th:if="${not #strings.isEmpty(error)}" id="error">
@@ -89,7 +87,13 @@
 			const minutes = ('0' + today.getMinutes()).slice(-2);
 			return hours + ':' + minutes;
 		}
-	</script>
+		</script>
+		
+		<script th:if="${notEnterCheck}">
+			window.addEventListener('load', function() {
+				alert('過去の勤怠に未入力があります。');
+				});
+		</script>
 
 </body>
 </html>
