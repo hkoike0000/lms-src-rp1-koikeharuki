@@ -255,9 +255,31 @@ public class StudentAttendanceService {
 					.setStudentAttendanceId(attendanceManagementDto.getStudentAttendanceId());
 			dailyAttendanceForm
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
-			dailyAttendanceForm
-					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
-			dailyAttendanceForm.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
+
+			// 出勤時刻を時と分に分割
+			String startTime = attendanceManagementDto.getTrainingStartTime();
+
+			if (startTime != null && startTime.contains(":")) {
+				String[] startTimeArray = startTime.split(":");
+				dailyAttendanceForm.setTrainingStartTimeHour(startTimeArray[0]);
+				dailyAttendanceForm.setTrainingStartTimeMinute(startTimeArray[1]);
+			} else {
+				dailyAttendanceForm.setTrainingStartTimeHour("");
+				dailyAttendanceForm.setTrainingStartTimeMinute("");
+			}
+
+			// 退勤時刻を時と分に分割
+			String endTime = attendanceManagementDto.getTrainingEndTime();
+
+			if (endTime != null && endTime.contains(":")) {
+				String[] endTimeArray = endTime.split(":");
+				dailyAttendanceForm.setTrainingEndTimeHour(endTimeArray[0]);
+				dailyAttendanceForm.setTrainingEndTimeMinute(endTimeArray[1]);
+			} else {
+				dailyAttendanceForm.setTrainingEndTimeHour("");
+				dailyAttendanceForm.setTrainingEndTimeMinute("");
+			}
+
 			if (attendanceManagementDto.getBlankTime() != null) {
 				dailyAttendanceForm.setBlankTime(attendanceManagementDto.getBlankTime());
 				dailyAttendanceForm.setBlankTimeValue(String.valueOf(
@@ -277,6 +299,31 @@ public class StudentAttendanceService {
 		return attendanceForm;
 	}
 
+	public void formatConversion(AttendanceForm attendanceForm) {
+		for (DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
+
+			String startHour = dailyAttendanceForm.getTrainingStartTimeHour();
+			String startMinute = dailyAttendanceForm.getTrainingStartTimeMinute();
+
+			if (startHour != null && !startHour.isEmpty()
+					&& startMinute != null && !startMinute.isEmpty()) {
+				dailyAttendanceForm.setTrainingStartTime(startHour + ":" + startMinute);
+			} else {
+				dailyAttendanceForm.setTrainingStartTime("");
+			}
+
+			String endHour = dailyAttendanceForm.getTrainingEndTimeHour();
+			String endMinute = dailyAttendanceForm.getTrainingEndTimeMinute();
+
+			if (endHour != null && !endHour.isEmpty()
+					&& endMinute != null && !endMinute.isEmpty()) {
+				dailyAttendanceForm.setTrainingEndTime(endHour + ":" + endMinute);
+			} else {
+				dailyAttendanceForm.setTrainingEndTime("");
+			}
+		}
+	}
+
 	/**
 	 * 勤怠登録・更新処理
 	 * 
@@ -286,6 +333,8 @@ public class StudentAttendanceService {
 	 */
 	public String update(AttendanceForm attendanceForm) throws ParseException {
 
+		// 出退勤時刻を時分形式に変換
+		formatConversion(attendanceForm);
 		Integer lmsUserId = loginUserUtil.isStudent() ? loginUserDto.getLmsUserId()
 				: attendanceForm.getLmsUserId();
 
