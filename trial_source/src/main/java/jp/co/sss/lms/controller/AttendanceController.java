@@ -50,7 +50,8 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-
+		
+		// 受講生の場合のみ過去日の勤怠未入力チェックを実行
 		if (loginUserUtil.isStudent()) {
 			boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 			model.addAttribute("notEnterCheck", notEnterCheck);
