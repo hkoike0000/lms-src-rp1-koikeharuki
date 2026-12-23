@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -298,6 +299,126 @@ public class StudentAttendanceService {
 		}
 
 		return attendanceForm;
+	}
+
+	/**
+	 * 勤怠情報更新前の入力チェック
+	 *
+	 * @param attendanceForm 勤怠フォーム
+	 * @param result 入力チェック結果
+	 */
+	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result) {
+
+		List<DailyAttendanceForm> attendanceList = attendanceForm.getAttendanceList();
+
+		for (int i = 0; i < attendanceList.size(); i++) {
+
+			DailyAttendanceForm dailyForm = attendanceList.get(i);
+
+			// 備考の文字数チェック
+			if (dailyForm.getNote() != null && dailyForm.getNote().length() > 100) {
+				result.rejectValue(
+						"attendanceList[" + i + "].note",
+						"note.length",
+						"備考の長さが最大値(100)を超えています。");
+			}
+
+			String startHour = dailyForm.getTrainingStartTimeHour();
+			String startMinute = dailyForm.getTrainingStartTimeMinute();
+			String endHour = dailyForm.getTrainingEndTimeHour();
+			String endMinute = dailyForm.getTrainingEndTimeMinute();
+
+			// 出勤時刻の時・分入力チェック
+			boolean startHourEmpty = startHour == null || startHour.isEmpty();
+			boolean startMinuteEmpty = startMinute == null || startMinute.isEmpty();
+
+			if (startHourEmpty != startMinuteEmpty) {
+				result.rejectValue(
+						"attendanceList[" + i + "].trainingStartTimeHour",
+						"startTime.required",
+						"出勤時間が正しく入力されていません。");
+				continue;
+			}
+
+			// 退勤時刻の時・分入力チェック
+			boolean endHourEmpty = endHour == null || endHour.isEmpty();
+			boolean endMinuteEmpty = endMinute == null || endMinute.isEmpty();
+
+			if (endHourEmpty != endMinuteEmpty) {
+				result.rejectValue(
+						"attendanceList[" + i + "].trainingEndTimeHour",
+						"endTime.required",
+						"出勤時間が正しく入力されていません。");
+				continue;
+			}
+
+			boolean startEmpty = startHourEmpty && startMinuteEmpty;
+			boolean endEmpty = endHourEmpty && endMinuteEmpty;
+
+			// 出勤時刻が空で退勤時刻だけ入力されている場合
+			if (startEmpty && !endEmpty) {
+				result.rejectValue(
+						"attendanceList[" + i + "].trainingStartTimeHour",
+						"startTime.empty",
+						"出勤情報がないため退勤情報を入力できません。");
+				continue;
+			}
+
+			// 出退勤時刻が両方空の場合、中抜け時間は入力できない
+			if (startEmpty && endEmpty) {
+				if (dailyForm.getBlankTime() != null) {
+					result.rejectValue(
+							"attendanceList[" + i + "].blankTime",
+							"blankTime.empty",
+							"出勤時間が正しく入力されていません。");
+				}
+				continue;
+			}
+
+			// 出勤・退勤時刻をTrainingTimeに変換
+			try {
+				TrainingTime trainingStartTime = new TrainingTime(
+						Integer.parseInt(startHour),
+						Integer.parseInt(startMinute));
+
+				TrainingTime trainingEndTime = endEmpty ? null
+						: new TrainingTime(
+								Integer.parseInt(endHour),
+								Integer.parseInt(endMinute));
+
+				// 出勤時刻と退勤時刻の前後関係チェック
+				if (trainingEndTime != null
+						&& trainingStartTime.compareTo(trainingEndTime) > 0) {
+					result.rejectValue(
+							"attendanceList[" + i + "].trainingEndTimeHour",
+							"trainingTime.range",
+							"退勤時刻は出勤時刻より後でなければいけません。");
+					continue;
+				}
+
+				// 中抜け時間の上限チェック
+				if (dailyForm.getBlankTime() != null && trainingEndTime != null) {
+
+					TrainingTime blankTime = attendanceUtil.calcBlankTime(
+							dailyForm.getBlankTime());
+
+					TrainingTime workTime = trainingEndTime.subtract(trainingStartTime);
+
+					if (blankTime.compareTo(workTime) > 0) {
+						result.rejectValue(
+								"attendanceList[" + i + "].blankTime",
+								"blankTime.range",
+								"中抜け時間が勤務時間を超えています。");
+					}
+				}
+
+			} catch (IllegalArgumentException e) {
+				result.rejectValue(
+						"attendanceList[" + i + "].trainingStartTimeHour",
+						"trainingTime.invalid",
+						"時刻を正しく入力してください。");
+			}
+		}
 	}
 
 	public void formatConversion(AttendanceForm attendanceForm) {
