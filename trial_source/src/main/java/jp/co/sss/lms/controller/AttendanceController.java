@@ -14,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 import jp.co.sss.lms.util.LoginUserUtil;
 
@@ -34,6 +35,9 @@ public class AttendanceController {
 	@Autowired
 	private LoginUserUtil loginUserUtil;
 
+	@Autowired
+	private AttendanceUtil attendanceUtil;
+
 	/**
 	 * 勤怠管理画面 初期表示
 	 * 
@@ -50,7 +54,7 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
+
 		// 受講生の場合のみ過去日の勤怠未入力チェックを実行
 		if (loginUserUtil.isStudent()) {
 			boolean notEnterCheck = studentAttendanceService.notEnterCheck();
@@ -140,8 +144,19 @@ public class AttendanceController {
 	 * @throws ParseException
 	 */
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
-	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
+	public String complete(AttendanceForm attendanceForm, BindingResult result, Model model)
 			throws ParseException {
+
+		// 更新前の入力チェック
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
+
+		// 入力エラーがある場合
+		if (result.hasErrors()) {
+
+			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+
+			return "attendance/update";
+		}
 
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
