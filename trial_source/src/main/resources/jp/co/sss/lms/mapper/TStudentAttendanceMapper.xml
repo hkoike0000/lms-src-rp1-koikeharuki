@@ -60,8 +60,6 @@
 		AND delete_flg =
 		#{deleteFlg}
 		AND training_date &lt; #{trainingDate}
-		AND EXTRACT(ISODOW
-	    <!-- FROM training_date) BETWEEN 1 AND 5 -->
 		AND status != 1
 		AND (
 		training_start_time = ''

@@ -32,8 +32,9 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w300">コース内容</th>
-							<th class="w70">出勤</th>
-							<th class="w70">退勤</th>
+							<th class="w70"></th>
+							<th class="w160">出勤</th>
+							<th class="w160">退勤</th>
 							<th class="w80">中抜け時間</th>
 							<th class="w70">ステータス</th>
 							<th class="w240">備考</th>
@@ -130,6 +131,23 @@
 			</form>
 		</div>
 	</div>
+	<script>
+		// 定時ボタン押下時の処理
+		function setRegularTime(button) {
+
+        // ボタンが押された行を取得
+        const row = button.closest("tr");
+
+        // 出勤時間を設定
+        row.querySelector('select[name$="trainingStartTimeHour"]').value = "09";
+        row.querySelector('select[name$="trainingStartTimeMinute"]').value = "00";
+
+        // 退勤時間を設定
+        row.querySelector('select[name$="trainingEndTimeHour"]').value = "18";
+        row.querySelector('select[name$="trainingEndTimeMinute"]').value = "00";
+        }
+        
+        </script>
 
 </body>
 </html>
