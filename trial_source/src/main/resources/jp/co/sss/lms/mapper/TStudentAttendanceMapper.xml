@@ -51,7 +51,8 @@
 		t1.delete_flg = #{deleteFlg}
 		ORDER BY t2.date ASC
 	</select>
-
+	
+	<!-- 小池 - Task.25 -->
 	<select id="notEnterCount" resultType="java.lang.Integer">
 		SELECT COUNT(*)
 		FROM

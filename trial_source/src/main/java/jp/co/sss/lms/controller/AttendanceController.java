@@ -56,6 +56,7 @@ public class AttendanceController {
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
 		// 受講生の場合のみ過去日の勤怠未入力チェックを実行
+		// ログイン情報が存在しない場合は、LoginUserUtil内でNoLoginExceptionが送出される。
 		if (loginUserUtil.isStudent()) {
 			boolean notEnterCheck = studentAttendanceService.notEnterCheck();
 			model.addAttribute("notEnterCheck", notEnterCheck);

@@ -56,6 +56,7 @@ public interface TStudentAttendanceMapper {
 	 * @param deleteFlg
 	 * @param trainingDate
 	 * @return 未入力件数
+	 * @author 小池 - Task.25
 	 */
 	Integer notEnterCount(
 			@Param("lmsUserId") Integer lmsUserId,

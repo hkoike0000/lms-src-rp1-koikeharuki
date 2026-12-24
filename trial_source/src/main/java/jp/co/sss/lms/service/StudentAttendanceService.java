@@ -306,6 +306,7 @@ public class StudentAttendanceService {
 	 *
 	 * @param attendanceForm 勤怠フォーム
 	 * @param result 入力チェック結果
+	 * @author 小池 - Task.25
 	 */
 	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result) {
 
